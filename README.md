@@ -61,6 +61,7 @@ Per usare `/classifica importa`, chi lo esegue deve avere il permesso Discord **
 - `/classifica generale`
 - `/classifica importa` — importa la cronologia disponibile.
 - `/classifica importa limite:5000` — controlla al massimo 5.000 messaggi.
+- `/classifica media` — media dei risultati generali.
 
 L'importazione è idempotente: l'ID del messaggio è la chiave primaria, quindi ripeterla non duplica i risultati.
 
