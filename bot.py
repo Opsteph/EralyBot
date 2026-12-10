@@ -97,6 +97,40 @@ class EralyBot(commands.Bot):
         return True
 
     async def build_leaderboard(self, period: str):
+        if period == "media":
+            rows = await self.db.leaderboard()
+            rows = sorted(
+                rows,
+                key=lambda row: (
+                    row["total"] / row["submissions"] if row["submissions"] else 0,
+                    row["total"],
+                ),
+                reverse=True,
+            )
+
+            embed = discord.Embed(
+                title="Classifica media generale",
+                color=discord.Color.blurple(),
+            )
+            if not rows:
+                embed.description = "Nessun risultato registrato."
+                return embed
+
+            lines = []
+            medals = ["🥇", "🥈", "🥉"]
+            for index, row in enumerate(rows[:25], start=1):
+                medal = medals[index - 1] if index <= 3 else f"`{index}.`"
+                average = row["total"] / row["submissions"]
+                lines.append(
+                    f"{medal} **{discord.utils.escape_markdown(row['username'])}**"
+                    f" — **{average:.2f}** punti di media "
+                    f"({row['total']} punti / {row['submissions']} partite)"
+                )
+
+            embed.description = "\\n".join(lines)
+            embed.set_footer(text="Media calcolata dividendo i punti totali per le partite registrate")
+            return embed
+
         now_local = datetime.now(TIMEZONE)
         if period == "giornaliera":
             start = datetime.combine(now_local.date(), time.min, TIMEZONE)
@@ -179,6 +213,11 @@ async def settimanale(interaction: discord.Interaction):
 @classifica.command(name="generale", description="Mostra la classifica di tutti i risultati")
 async def generale(interaction: discord.Interaction):
     await interaction.response.send_message(embed=await bot.build_leaderboard("generale"))
+
+
+@classifica.command(name="media", description="Mostra la classifica ordinata per media punti a partita")
+async def media(interaction: discord.Interaction):
+    await interaction.response.send_message(embed=await bot.build_leaderboard("media"))
 
 
 @classifica.command(name="importa", description="Importa i risultati già presenti nel canale Eraly")
