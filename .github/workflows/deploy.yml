@@ -20,6 +20,7 @@ jobs:
           COOLIFY_APP_UUID: ${{ secrets.COOLIFY_APP_UUID }}
         run: |
           status=$(curl --silent --show-error \
+            --request POST \
             --output response.json --write-out "%{http_code}" \
             --header "Authorization: Bearer ${COOLIFY_TOKEN}" \
             --header "Accept: application/json" \
