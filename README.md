@@ -4,8 +4,8 @@ Bot Discord in Python che registra i risultati Eraly in SQLite e pubblica classi
 
 ## Requisiti
 
-- Python 3.11 o superiore
-- Un bot creato nel [Discord Developer Portal](https://discord.com/developers/applications)
+- Python 3.11 o superiore.
+- Un bot creato nel [Discord Developer Portal](https://discord.com/developers/applications).
 
 ## Installazione
 
