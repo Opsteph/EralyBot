@@ -127,7 +127,7 @@ class EralyBot(commands.Bot):
                     f"({row['total']} punti / {row['submissions']} partite)"
                 )
 
-            embed.description = "\\n".join(lines)
+            embed.description = "\n".join(lines)
             embed.set_footer(text="Media calcolata dividendo i punti totali per le partite registrate")
             return embed
 
