@@ -32,8 +32,8 @@ pip install -r requirements.txt
 ```
 
 Copia `.env.example` in `.env` e inserisci:
-- `DISCORD_TOKEN`: token del bot
-- `ERALY_CHANNEL_ID`: ID numerico del canale dove vengono pubblicati i risultati
+- `DISCORD_TOKEN`: token del bot.
+- `ERALY_CHANNEL_ID`: ID numerico del canale dove vengono pubblicati i risultati.
 
 Avvio:
 
